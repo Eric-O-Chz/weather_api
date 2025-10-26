@@ -1,3 +1,144 @@
+## Weather Dashboard
+
+A small Next.js app that lets you search for the current weather for any city using OpenWeatherMap. The app provides a simple client-side search component that calls a server-side API route which proxies requests to OpenWeatherMap (so your API key stays on the server).
+
+---
+
+## Features
+
+- Search weather by city name
+- Server-side API route to call OpenWeatherMap and return JSON
+- Minimal UI built with Next.js (app router) and a client component for search
+
+## Tech stack
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS (present in devDependencies)
+
+## Quick start
+
+Prerequisites
+
+- Node.js (recommended v18+)
+- An OpenWeatherMap API key (sign up at https://openweathermap.org/)
+
+Installation
+
+1. Clone the repo or download the project files.
+2. From the project root (`weather-dashboard/`) install dependencies:
+
+```powershell
+npm install
+```
+
+Run the app in development mode
+
+```powershell
+npm run dev
+```
+
+Open http://localhost:3000 in your browser. The homepage contains the search box.
+
+Build for production
+
+```powershell
+npm run build
+npm run start
+```
+
+Lint
+
+```powershell
+npm run lint
+```
+
+## Environment variables
+
+This project requires an OpenWeatherMap API key for the server API route.
+
+Create a `.env.local` file in the project root and add:
+
+```
+OPENWEATHER_API_KEY=your_openweather_api_key_here
+```
+
+Replace `your_openweather_api_key_here` with the key you obtained from OpenWeatherMap.
+
+The server route uses `process.env.OPENWEATHER_API_KEY` to construct the request to the OpenWeatherMap API.
+
+## API
+
+There is one server-side route that the frontend calls:
+
+- `GET /api/weather?city=<city name>`
+
+Example (browser):
+
+```
+GET /api/weather?city=London
+```
+
+Response: JSON returned from OpenWeatherMap. On error the route returns a JSON error message and an appropriate HTTP status.
+
+## Important files
+
+- `app/page.tsx` — main page that renders the `WeatherSearch` component.
+- `app/components/weatherSearch.tsx` — client-side search UI and fetch logic; calls `/api/weather`.
+- `app/api/weather/route.ts` — server-side API route that calls OpenWeatherMap.
+- `app/layout.tsx` — root layout and global styles/fonts.
+
+## File structure (simplified)
+
+```
+weather-dashboard/
+├─ app/
+│  ├─ api/
+│  │  └─ weather/route.ts
+│  ├─ components/
+│  │  └─ weatherSearch.tsx
+│  ├─ page.tsx
+│  └─ layout.tsx
+├─ public/
+├─ package.json
+└─ README.md
+```
+
+## How it works (brief)
+
+1. The user types a city and submits the form in `WeatherSearch`.
+2. The component requests `/api/weather?city=...`.
+3. The server route in `app/api/weather/route.ts` reads `OPENWEATHER_API_KEY` from environment variables, calls OpenWeatherMap, and returns the JSON response (or an error message).
+4. The client receives the JSON and displays temperature, humidity and condition.
+
+## Deployment
+
+This app works well deployed to Vercel (recommended) or any host that supports Next.js. When deploying, set the `OPENWEATHER_API_KEY` environment variable in your hosting provider's dashboard.
+
+## Contributing
+
+Feel free to open issues or PRs.
+
+Suggested small improvements:
+
+- Add better error handling and user feedback for network failures
+- Add unit/integration tests for the API route and component
+- Improve styling with Tailwind and add responsive layout
+
+## License
+
+Add your license here. (No license specified in the repo currently.)
+
+---
+
+If you'd like, I can also:
+
+- Add a `.env.local.example` file
+- Improve the README with screenshots and API response examples
+- Add basic tests for the API route
+
+Tell me which extras you'd like and I'll add them.
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
